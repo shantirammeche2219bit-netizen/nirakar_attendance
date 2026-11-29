@@ -6,3 +6,5 @@
 @media(max-width:420px){.breadcrumbs span,.breadcrumbs b{display:none}.topbar{padding:0 10px}.content{padding-left:11px;padding-right:11px}.stat-card{padding:11px}.stat-label{font-size:10px}.stat-note{font-size:9px}.welcome-strip{padding:18px 14px}.clock-face{min-width:72px}.welcome-copy h2{font-size:19px}.login-main{padding:24px 17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .status-absent{background:#fbeceb;color:#a54f4b}
+.brand-seal{display:block;width:37px;height:37px;flex:0 0 37px;object-fit:contain;border-radius:50%}
+.brand-small .brand-seal{width:31px;height:31px;flex-basis:31px}
