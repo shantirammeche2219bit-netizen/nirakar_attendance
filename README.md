@@ -27,7 +27,7 @@ Set the same Supabase environment variables in the hosting provider, enable HTTP
 
 ### Deploy to Vercel
 
-This repository is a full-stack Express and Vite application. Vercel runs the root `index.ts` Express app as a Function, which handles all `/api/*` routes. The build copies the compiled Vite site into `public`, where Vercel serves the static files. Do not set the Vercel project root to `frontend` or use `frontend/index.html` as the output directory, since that would deploy the unbuilt `/src/main.tsx` entry point.
+This repository is a full-stack Express and Vite application. Vercel runs `api/[...path].ts` as a Function for `/api/*` requests, forwarding them to the existing Express app exported by root `index.ts`. The build copies the compiled Vite site into `public`, where Vercel serves the static files. Do not set the Vercel project root to `frontend` or use `frontend/index.html` as the output directory, since that would deploy the unbuilt `/src/main.tsx` entry point.
 
 1. Push this repository to GitHub, GitLab, or Bitbucket, then import it in Vercel. Set **Root Directory** to the repository root (the folder containing `package.json` and `vercel.json`).
 2. Use **Install Command** `npm install`. The repository's `vercel.json` sets **Framework Preset** to Express and provides the build command. If the project settings override it, use **Build Command** `npm run build && mkdir -p public && cp -R dist/public/. public/`; leave **Output Directory** unset so Vercel can deploy the Express Function as well as the files in `public/`.
