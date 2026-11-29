@@ -11,7 +11,7 @@ create type public.backup_created_by as enum ('admin', 'scheduled');
 -- One profile per Supabase Auth user. Set roles only from trusted server code.
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
-  mobile text not null unique,
+  mobile text unique,
   name text not null,
   role public.account_role not null default 'employee',
   designation text,
