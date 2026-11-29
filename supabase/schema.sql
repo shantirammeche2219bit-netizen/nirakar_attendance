@@ -29,13 +29,19 @@ create table public.attendance_records (
   attendance_date date not null,
   check_in_at timestamptz,
   check_in_photo_path text,
+  check_in_latitude double precision,
+  check_in_longitude double precision,
   check_out_at timestamptz,
   check_out_photo_path text,
+  check_out_latitude double precision,
+  check_out_longitude double precision,
   worked_minutes integer,
   status public.attendance_status not null default 'incomplete',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint attendance_account_date_unique unique (account_id, attendance_date),
+  constraint attendance_check_in_coordinates check ((check_in_latitude is null and check_in_longitude is null) or (check_in_latitude between -90 and 90 and check_in_longitude between -180 and 180)),
+  constraint attendance_check_out_coordinates check ((check_out_latitude is null and check_out_longitude is null) or (check_out_latitude between -90 and 90 and check_out_longitude between -180 and 180)),
   constraint attendance_worked_minutes_nonnegative check (worked_minutes is null or worked_minutes >= 0)
 );
 
