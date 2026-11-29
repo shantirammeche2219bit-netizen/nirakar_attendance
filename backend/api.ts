@@ -12,7 +12,7 @@ const safeText = (v: unknown, n = 160) => typeof v === "string" ? v.trim().slice
 const cookieName = "nirakar_session";
 type Profile = { id: string; mobile: string | null; role: "admin" | "employee"; name: string; designation: string | null; active: boolean };
 function readSession(req: Request) { const raw = (req.headers.cookie || "").split(";").map(s => s.trim()).find(s => s.startsWith(`${cookieName}=`))?.slice(cookieName.length + 1); if (!raw) return null; try { return JSON.parse(decodeURIComponent(raw)) as { access_token: string; refresh_token: string }; } catch { return null; } }
-function writeSession(res: Response, session: { access_token: string; refresh_token: string }) { res.cookie(cookieName, encodeURIComponent(JSON.stringify(session)), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 86400_000 }); }
+function writeSession(res: Response, session: { access_token: string; refresh_token: string }) { res.cookie(cookieName, JSON.stringify(session), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 86400_000 }); }
 function clearSession(res: Response) { res.clearCookie(cookieName, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/" }); }
 function publicProfile(p: Profile) { return { id: p.id, mobile: p.mobile, role: p.role, name: p.name, designation: p.designation, active: p.active }; }
 async function getAccount(req: Request, res: Response): Promise<Profile | null> {
