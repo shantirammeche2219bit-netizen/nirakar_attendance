@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { gzipSync, gunzipSync } from "node:zlib";
 import * as XLSX from "xlsx";
-import { getSupabase } from "./supabase";
+import { getSupabase } from "./supabase.js";
 
 const TZ = process.env.COMPANY_TIMEZONE || "Asia/Kathmandu";
 const BUCKET = "attendance-photos";

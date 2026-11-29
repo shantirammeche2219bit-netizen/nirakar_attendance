@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import express from "express";
-import { registerAttendanceApi } from "./api";
+import { registerAttendanceApi } from "./api.js";
 
 export function configureAttendanceApp(app: Express): Express {
   app.disable("x-powered-by");
