@@ -25,7 +25,7 @@ create table public.profiles (
 
 create table public.attendance_records (
   id bigint generated always as identity primary key,
-  account_id uuid not null references public.profiles(id) on delete restrict,
+  account_id uuid not null references public.profiles(id) on delete cascade,
   attendance_date date not null,
   check_in_at timestamptz,
   check_in_photo_path text,

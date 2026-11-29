@@ -8,3 +8,4 @@
 .status-absent{background:#fbeceb;color:#a54f4b}
 .brand-seal{display:block;width:37px;height:37px;flex:0 0 37px;object-fit:contain;border-radius:50%}
 .brand-small .brand-seal{width:31px;height:31px;flex-basis:31px}
+.button-delete{color:#a4453e}
