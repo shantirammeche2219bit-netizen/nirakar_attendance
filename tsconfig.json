@@ -1,5 +1,5 @@
 {
-  "include": ["frontend/src/**/*.tsx", "backend/api.ts", "backend/auth.ts", "backend/db.ts", "backend/index.ts", "backend/devServer.ts", "backend/createAdmin.ts", "backend/drizzle/schema.ts"],
+  "include": ["frontend/src/**/*.tsx", "backend/api.ts", "backend/auth.ts", "backend/db.ts", "backend/index.ts", "backend/devServer.ts", "backend/createAdmin.ts", "backend/drizzle/schema.ts", "api/**/*.ts"],
   "exclude": ["node_modules", "build", "dist", "**/*.test.ts"],
   "compilerOptions": {
     "target": "ES2022",
