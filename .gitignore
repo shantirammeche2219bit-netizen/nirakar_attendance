@@ -1,7 +1,12 @@
 node_modules/
 dist/
+.next/
+.vercel/
 .env
 .env.*
 !.env.example
 *.log
-public/
+*.tsbuildinfo
+/public/assets/
+/public/index.html
+frontend/public/
