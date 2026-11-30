@@ -30,7 +30,18 @@ export function configureAttendanceApp(app: Express): Express {
     } else {
       console.error("[Attendance API]", String(error));
     }
-    if (!res.headersSent) res.status(500).json({ error: "The request could not be completed. Please try again." });
+    if (!res.headersSent) {
+      const message = error instanceof Error ? error.message : "";
+      if (message.startsWith("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY")) {
+        res.status(503).json({ error: "Server setup is incomplete: add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to the server environment, then redeploy." });
+        return;
+      }
+      if (message.startsWith("Set SUPABASE_URL and SUPABASE_ANON_KEY")) {
+        res.status(503).json({ error: "Server setup is incomplete: add SUPABASE_URL and SUPABASE_ANON_KEY to the server environment, then redeploy." });
+        return;
+      }
+      res.status(500).json({ error: "The request could not be completed. Please try again." });
+    }
   });
   return app;
 }
