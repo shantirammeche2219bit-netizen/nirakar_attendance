@@ -9,3 +9,4 @@
 .brand-seal{display:block;width:37px;height:37px;flex:0 0 37px;object-fit:contain;border-radius:50%}
 .brand-small .brand-seal{width:31px;height:31px;flex-basis:31px}
 .button-delete{color:#a4453e}
+.location-link{border:1px solid var(--line);background:white;color:var(--teal);border-radius:5px;padding:4px 7px;font-size:9px;text-decoration:none}.location-link:hover{background:#f5f8f6;border-color:#cbd8d3}

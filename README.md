@@ -16,7 +16,7 @@ Responsive employee attendance management app built with Next.js and TypeScript,
 5. Run `npm install`, then `npm run dev` and open `http://localhost:3000`.
 
 For an existing database, run `backend/supabase/migrations/202611290002_employee_delete_cascade.sql` in Supabase SQL Editor to allow hard-deleting employees with attendance history.
-For an existing database, also run `backend/supabase/migrations/202611290003_attendance_location.sql` before deploying this version to add attendance location columns. New installations get these columns from `supabase/schema.sql`.
+For an existing database, run `backend/supabase/migrations/202611290003_attendance_location.sql` in Supabase SQL Editor before enabling device-location recording. Vercel deployments do not apply SQL migrations automatically. New installations get these columns from `supabase/schema.sql`.
 
 The service key bypasses row-level security. Keep it only in server-side `.env.local` or hosting environment variables; never add it to `NEXT_PUBLIC_*` variables or commit it. Attendance photos are uploaded to the private `attendance-photos` Storage bucket.
 
