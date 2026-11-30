@@ -16,7 +16,20 @@ export function configureAttendanceApp(app: Express): Express {
   app.get("/api/platform/config.js", (_req, res) => res.type("application/javascript").send("window.__NIRAKAR_CONFIG__ = {};"));
   registerAttendanceApi(app);
   app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-    console.error("[Attendance API]", error instanceof Error ? error.message : "Unknown error");
+    if (error instanceof Error) {
+      console.error("[Attendance API]", error.stack || error.message);
+    } else if (error && typeof error === "object") {
+      const dbError = error as Record<string, unknown>;
+      console.error("[Attendance API]", JSON.stringify({
+        name: dbError.name,
+        code: dbError.code,
+        message: dbError.message,
+        details: dbError.details,
+        hint: dbError.hint,
+      }));
+    } else {
+      console.error("[Attendance API]", String(error));
+    }
     if (!res.headersSent) res.status(500).json({ error: "The request could not be completed. Please try again." });
   });
   return app;
