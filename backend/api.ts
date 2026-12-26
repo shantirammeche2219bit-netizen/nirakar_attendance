@@ -1,6 +1,7 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { gzipSync, gunzipSync } from "node:zlib";
+import { timingSafeEqual } from "node:crypto";
 import * as XLSX from "xlsx";
 import { getSupabase } from "./supabase";
 
@@ -44,6 +45,53 @@ const uploadPhoto = async (db: SupabaseClient, id: string, kind: string, photo: 
 const recordsWithPeople = async (db: SupabaseClient, rows: any[]) => { const ids = [...new Set(rows.map(r => r.account_id))]; const { data: people } = ids.length ? await db.from("profiles").select("id,name,designation").in("id", ids) : { data: [] as any[] }; const map = new Map((people || []).map((p: any) => [p.id, p])); return rows.map(r => ({ id: r.id, employeeId: r.account_id, employeeName: map.get(r.account_id)?.name || "Employee", designation: map.get(r.account_id)?.designation || "", attendanceDate: r.attendance_date, checkInAt: r.check_in_at, checkOutAt: r.check_out_at, checkInLatitude: coordinates(r.check_in_latitude), checkInLongitude: coordinates(r.check_in_longitude), checkOutLatitude: coordinates(r.check_out_latitude), checkOutLongitude: coordinates(r.check_out_longitude), workedMinutes: r.worked_minutes, status: r.status, hasCheckInPhoto: !!r.check_in_photo_path, hasCheckOutPhoto: !!r.check_out_photo_path })); };
 
 export function registerAttendanceApi(app: Express) {
+  // Private server-to-server feed used by the HRMS attendance importer.
+  app.get("/api/integration/attendance", wrap(async (req, res) => {
+    const expected = process.env.NIRAKAR_ATTENDANCE_INTEGRATION_KEY;
+    const supplied = req.get("authorization")?.replace(/^Bearer\s+/i, "") || "";
+    const expectedBytes = Buffer.from(expected || "");
+    const suppliedBytes = Buffer.from(supplied);
+    if (!expected || expectedBytes.length !== suppliedBytes.length || !timingSafeEqual(expectedBytes, suppliedBytes)) {
+      return res.status(401).json({ ok: false, message: "Invalid integration credentials." });
+    }
+
+    const db = getSupabase();
+    const { data: records, error } = await db.from("attendance_records")
+      .select("id,account_id,attendance_date,check_in_at,check_out_at,status")
+      .order("attendance_date", { ascending: true })
+      .range(0, 49999);
+    if (error) throw error;
+
+    const accountIds = [...new Set((records || []).map((record: any) => record.account_id))];
+    const { data: profiles, error: profilesError } = accountIds.length
+      ? await db.from("profiles").select("id,name,designation,active").in("id", accountIds)
+      : { data: [], error: null };
+    if (profilesError) throw profilesError;
+
+    const emails = new Map<string, string>();
+    for (let page = 1; ; page += 1) {
+      const { data, error: usersError } = await db.auth.admin.listUsers({ page, perPage: 1000 });
+      if (usersError) throw usersError;
+      for (const user of data.users) if (user.email) emails.set(user.id, user.email.toLowerCase());
+      if (data.users.length < 1000) break;
+    }
+    const people = new Map((profiles || []).map((profile: any) => [profile.id, profile]));
+    res.json({ ok: true, data: (records || []).map((record: any) => {
+      const person: any = people.get(record.account_id);
+      return {
+        id: record.id,
+        employee_id: record.account_id,
+        email: emails.get(record.account_id) || null,
+        name: person?.name || "",
+        designation: person?.designation || null,
+        attendance_date: record.attendance_date,
+        check_in: record.check_in_at,
+        check_out: record.check_out_at,
+        status: record.status,
+      };
+    }) });
+  }));
+
   app.get("/api/setup/status", wrap(async (_req, res) => { const { count, error } = await getSupabase().from("profiles").select("id", { count: "exact", head: true }).eq("role", "admin"); if (error) throw error; res.json({ setupRequired: !count }); }));
   app.post("/api/auth/login", wrap(async (req, res) => {
     const identifier = safeText(req.body?.mobile, 320), password = req.body?.password;

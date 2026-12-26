@@ -20,6 +20,10 @@ For an existing database, run `backend/supabase/migrations/202611290003_attendan
 
 The service key bypasses row-level security. Keep it only in server-side `.env.local` or hosting environment variables; never add it to `NEXT_PUBLIC_*` variables or commit it. Attendance photos are uploaded to the private `attendance-photos` Storage bucket.
 
+### HRMS integration
+
+The HRMS reads attendance through `GET /api/integration/attendance`. Set `NIRAKAR_ATTENDANCE_INTEGRATION_KEY` to a long random secret in this app's server environment. Configure the HRMS with `ATTENDANCE_API_BASE_URL` set to this app's origin plus `/api/integration` and `ATTENDANCE_API_KEY` set to the same secret. The endpoint returns attendance timestamps, date, profile ID, and email; HRMS matches the email to an employee record. Keep the shared key and Supabase service key server-side. The endpoint is intended for the HRMS sync and returns up to 50,000 attendance records per request.
+
 ## Run and deploy
 
 - `npm run check` type-checks the app.
