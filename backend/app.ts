@@ -4,7 +4,7 @@ import { registerAttendanceApi } from "./api";
 
 export function configureAttendanceApp(app: Express): Express {
   app.disable("x-powered-by");
-  app.use(express.json({ limit: "3mb" }));
+  app.use(express.json({ limit: "16mb" }));
   app.use(express.urlencoded({ limit: "3mb", extended: false }));
   app.use("/api", (req, res, next) => {
     if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method) && req.get("sec-fetch-site") === "cross-site") {

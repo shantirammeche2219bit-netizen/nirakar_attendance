@@ -14,6 +14,7 @@ create table public.profiles (
   mobile text unique,
   name text not null,
   role public.account_role not null default 'employee',
+  attendance_managed boolean not null default false,
   designation text,
   active boolean not null default true,
   created_at timestamptz not null default now(),
