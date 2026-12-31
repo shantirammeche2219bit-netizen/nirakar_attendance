@@ -431,3 +431,59 @@ tbody tr:hover { background: #f9fbfb; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+.heading-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.employee-row .avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.password-toggle { display: inline-flex; align-items: center; gap: 5px; justify-self: end; margin-top: -39px; margin-right: 10px; min-height: 28px; border: 0; background: transparent; color: #087278; cursor: pointer; }
+.employee-photo-upload { position: relative; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.employee-photo-upload input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.employee-photo-upload:focus-within { outline: 2px solid #58aaa7; outline-offset: 2px; }
+.profile-photo-card { display: flex; align-items: center; gap: 13px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.profile-photo-card > div { display: grid; flex: 1; gap: 4px; }
+.profile-photo-card > div b { color: var(--ink); font-size: 13px; }
+.profile-photo-card > div small { color: var(--muted); font-size: 11px; }
+.profile-avatar { width: 58px; height: 58px; font-size: 20px; }
+.profile-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+
+@media (max-width: 520px) {
+  .content { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+  .page-heading { gap: 12px; }
+  .page-heading > .secure-badge { min-height: 38px; }
+  .welcome-strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .welcome-copy { max-width: none; }
+  .clock-face { display: flex; width: 100%; min-width: 0; justify-content: flex-start; gap: 9px; padding: 11px 0 0; border-top: 1px solid rgb(255 255 255 / 24%); border-left: 0; }
+  .clock-ring { width: 34px; height: 34px; margin: 0; }
+  .clock-face small { margin-left: auto; align-self: center; }
+  .action-row { gap: 10px; }
+  .attendance-action { min-height: 76px; }
+  .panel-header { align-items: flex-start; }
+  .filter-panel label { min-width: 100%; flex-basis: 100%; }
+  .modal-scrim { align-items: end; padding: 0; }
+  .camera-modal, .form-modal { width: 100%; max-height: 94dvh; padding: 18px 16px max(18px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
+  .camera-frame { min-height: 220px; }
+  .profile-photo-card { flex-wrap: wrap; padding: 16px; }
+  .profile-photo-card .employee-photo-upload { margin-left: 71px; }
+  .personal-records { overflow: visible; }
+  .personal-records table, .personal-records tbody { display: block; width: 100%; min-width: 0; }
+  .personal-records thead { display: none; }
+  .personal-records tbody { display: grid; gap: 10px; padding: 10px; }
+  .personal-records tbody tr { display: grid; gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+  .personal-records tbody tr:hover { background: #fff; }
+  .personal-records tbody td { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 11px; border-bottom: 1px solid #edf2f3; white-space: normal; text-align: right; }
+  .personal-records tbody td::before { color: var(--muted); content: attr(data-label); font-size: 10px; font-weight: 650; text-align: left; }
+  .personal-records tbody td:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 360px) {
+  .content { padding-right: 10px; padding-left: 10px; }
+  .welcome-strip { padding: 18px 14px; }
+  .welcome-copy h2 { font-size: 19px; }
+  .attendance-action { gap: 10px; padding: 11px; }
+  .camera-actions, .modal-actions { grid-template-columns: 1fr; }
+  .camera-actions > *, .modal-actions > * { min-height: 44px; }
+}
+.edit-photo-row { display: flex; align-items: center; gap: 12px; margin: 0 0 15px; }
+.edit-photo-row img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+.employee-edit-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.employee-edit-form > label { min-width: 0; }
+.employee-edit-form > .modal-actions { grid-column: 1 / -1; }
+@media (max-width: 520px) { .employee-edit-form { grid-template-columns: 1fr; } .employee-edit-form > .modal-actions { grid-column: auto; } }
